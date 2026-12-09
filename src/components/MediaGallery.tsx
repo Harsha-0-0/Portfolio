@@ -26,10 +26,27 @@ export default function MediaGallery({
       className={`grid gap-4 ${items.length > 1 ? 'sm:grid-cols-2' : ''} ${className}`}
     >
       {items.map((item) => (
-        <li key={item.src} className="flex flex-col">
+        <li
+          key={item.src}
+          className={`flex flex-col ${item.type === 'embed' ? 'sm:col-span-2' : ''}`}
+        >
           <figure className="m-0 flex flex-1 flex-col">
-            <div className="overflow-hidden border border-secondary bg-ink">
-              {item.type === 'video' ? (
+            <div
+              className={`overflow-hidden border border-secondary bg-ink ${
+                item.type === 'embed' ? 'aspect-video' : ''
+              }`}
+            >
+              {item.type === 'embed' ? (
+                <iframe
+                  src={item.src}
+                  title={item.alt}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  className="block h-full w-full border-0"
+                />
+              ) : item.type === 'video' ? (
                 <video
                   src={item.src}
                   poster={item.poster}
@@ -50,9 +67,23 @@ export default function MediaGallery({
                 />
               )}
             </div>
-            {item.caption && (
+            {(item.caption || item.href) && (
               <figcaption className={`mt-2 font-body text-xs ${captionClass}`}>
                 {item.caption}
+                {item.href && (
+                  <>
+                    {item.caption && ' '}
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-bold underline underline-offset-2 hover:text-secondary"
+                    >
+                      Watch on YouTube
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </>
+                )}
               </figcaption>
             )}
           </figure>

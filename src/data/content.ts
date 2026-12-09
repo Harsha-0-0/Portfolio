@@ -49,8 +49,13 @@ export function asset(pathFromPublic: string): string {
 }
 
 export interface MediaItem {
-  type: 'image' | 'video';
-  /** Use asset('media/…') so the deploy base path is applied. */
+  /**
+   * 'image' and 'video' are files in `public/`. 'embed' is a hosted player,
+   * such as a YouTube video, shown in a 16:9 frame across the full gallery
+   * width.
+   */
+  type: 'image' | 'video' | 'embed';
+  /** Use asset('media/…') so the deploy base path is applied. Embeds: the player URL. */
   src: string;
   /**
    * Images: describe the content for screen readers. Videos: a short label.
@@ -59,6 +64,11 @@ export interface MediaItem {
   alt: string;
   /** Videos only: still frame shown before playback. */
   poster?: string;
+  /**
+   * Embeds: the page the video lives on, linked under the frame, so there is
+   * still a way in when a network or an extension blocks the player.
+   */
+  href?: string;
   /** Optional visible caption under the item. */
   caption?: string;
 }
@@ -91,14 +101,6 @@ export interface Project {
    * says something the heading does not.
    */
   cover?: { src: string; alt?: string };
-  /**
-   * A hosted video about the project, such as a pitch or a demo recording.
-   *
-   * `embedSrc` is the player URL (YouTube's /embed/ form) and `href` is the
-   * page a visitor can open directly, so the section still gives them a way in
-   * when the player itself is blocked by a network or an extension.
-   */
-  video?: { title: string; embedSrc: string; href: string; caption?: string };
   /** Screenshots, demo clips, posters. Revealed when a card is opened. */
   media?: MediaItem[];
   /** Reports, write-ups, slide decks. Revealed when a card is opened. */
@@ -411,13 +413,14 @@ export const projects: Project[] = [
     year: '2026',
     context: 'Cambridge EduX Hackathon 2026 · team project',
     cover: { src: asset('media/teachsmart-cover.jpg') },
-    video: {
-      title: 'TeachSmart hackathon pitch',
-      embedSrc: 'https://www.youtube-nocookie.com/embed/Z8Je3YLxR5A',
-      href: 'https://youtu.be/Z8Je3YLxR5A',
-      caption: 'The pitch I gave for TeachSmart at the Cambridge EduX Hackathon',
-    },
     media: [
+      {
+        type: 'embed',
+        src: 'https://www.youtube-nocookie.com/embed/Z8Je3YLxR5A',
+        alt: 'TeachSmart hackathon pitch video',
+        href: 'https://youtu.be/Z8Je3YLxR5A',
+        caption: 'The pitch I gave for TeachSmart at the Cambridge EduX Hackathon.',
+      },
       {
         type: 'image',
         src: asset('media/teachsmart-pipeline.jpg'),
