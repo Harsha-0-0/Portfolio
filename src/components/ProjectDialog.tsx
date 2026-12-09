@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, ExternalLink, FileText, Github, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, FileText, Github, Play, X } from 'lucide-react';
 import MediaGallery from './MediaGallery';
 import type { Project } from '@/data/content';
 
@@ -94,6 +94,43 @@ export default function ProjectDialog({
               </li>
             ))}
           </ul>
+
+          {project.video && (
+            <>
+              <h3 className="mt-8 font-body text-xs font-bold tracking-[0.2em] text-canvas/80 uppercase">
+                Video
+              </h3>
+              <figure className="m-0 mt-3">
+                <div className="aspect-video overflow-hidden border border-secondary bg-ink">
+                  <iframe
+                    src={project.video.embedSrc}
+                    title={project.video.title}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    className="block h-full w-full border-0"
+                  />
+                </div>
+                {project.video.caption && (
+                  <figcaption className="mt-2 font-body text-xs text-canvas/85">
+                    {project.video.caption}
+                  </figcaption>
+                )}
+              </figure>
+              <a
+                href={project.video.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${linkClass} mt-3`}
+              >
+                <Play className="h-4 w-4" aria-hidden="true" />
+                Watch on YouTube
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </>
+          )}
 
           {project.media && project.media.length > 0 && (
             <>
